@@ -64,3 +64,7 @@ MySQL tests covered owner isolation, permission and birth-date validation, concu
 ## Recovery and report email
 
 MySQL integration tests covered generic recovery responses, per-customer cooldown, worker leasing and retry, rejection of altered and expired tokens, concurrent single-use consumption, session revocation and sign-in with the new password. A local email fixture verified the approved report portal link. Real Resend account delivery and bounce verification remain open.
+
+## Vercel API routing
+
+A local production build exercised the embedded Next.js/Express API with the MySQL fixture, exact-origin enforcement, staff authenticator sign-in, secure session cookies, protected CRM metrics and server-rendered service data. The cloud deployment requires a reachable MySQL service and an enrolled administrator.

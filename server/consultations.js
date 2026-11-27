@@ -1,3 +1,4 @@
+import {visibleServices} from './public-data.js';
 import {notify} from './notifications.js';
 import {z} from 'zod';
 
@@ -36,7 +37,7 @@ export function registerConsultations(api,pool,requireRole) {
   const readers=requireRole('customer','staff','consultant','admin','superadmin');
 
   api.get('/services',async (_req,res)=>{
-    const [data]=await pool.query(`SELECT ${catalogueFields} FROM services WHERE available=TRUE ORDER BY id`);
+    const data=await visibleServices(pool);
     res.json({data});
   });
   api.get('/schedule/services',managers,async (_req,res)=>{

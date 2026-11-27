@@ -1,3 +1,4 @@
+import {visibleContent} from './public-data.js';
 import {z} from 'zod';
 
 const slugSchema=z.string().max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -18,9 +19,7 @@ export function registerContent(api,pool,requireRole) {
   api.get('/content/published',async(req,res)=>{
     const {locale}=z.object({locale:localeSchema}).parse(req.query);
     const slugs=z.string().max(4200).transform(value=>value.split(',')).pipe(z.array(slugSchema).min(1).max(40)).parse(req.query.slugs);
-    const placeholders=slugs.map(()=>'?').join(',');
-    const [data]=await pool.execute(`SELECT slug,locale,published AS document FROM content_pages WHERE locale IN ('en',?) AND published IS NOT NULL
-      AND slug IN (${placeholders}) ORDER BY locale=?`,[locale,...slugs,locale]);
+    const data=await visibleContent(pool,locale,slugs);
     res.json({data});
   });
   api.get('/content/editor/:slug/:locale',editors,async(req,res)=>{

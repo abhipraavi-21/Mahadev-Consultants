@@ -43,3 +43,15 @@ After verifying indicative service prices, put the IDs of services approved for 
 Configure an owner-verified Resend sender and store `RESEND_API_KEY`, `TRANSACTIONAL_EMAIL_FROM` and a separate random 32-byte hex `RECOVERY_TOKEN_KEY_HEX` on the API and worker hosts. Use the same `APP_ORIGIN` and database. Run `npm run email-worker` as a managed process. Set `REPORT_READY_EMAIL=true` on the API to enqueue email on new approvals. The report email directs the customer to authenticated downloads.
 
 The worker uses a transactional MySQL outbox, retry delays, and idempotency keys. Resend acceptance marks an email as sent in the outbox. Inbox delivery, bounce processing and WhatsApp delivery are separate checks. The reset link expires after 30 minutes, and a successful reset revokes the customer's existing sessions. [Resend email API](https://resend.com/docs/api-reference/emails/send-email)
+
+## Vercel frontend and API
+
+Vercel uses a Next.js API function for the Express routes when `API_ORIGIN` is unset. Remove any Vercel `API_ORIGIN` that points to localhost. If using a separately hosted Express service, set `API_ORIGIN` to that service's HTTPS origin instead.
+
+For the embedded API, set the production environment variables in Vercel:
+
+- `DATABASE_URL` for an owner-controlled MySQL database reachable from Vercel. Apply the migrations to this database before testing.
+- `APP_ORIGIN` for the exact public HTTPS site origin if it differs from Vercel's production domain. Without it the production site uses the Vercel production URL, and a preview uses its own deployment URL.
+- `STAFF_TOTP_KEY_HEX` for encrypted staff authenticator enrollment. Run the owner provisioning and authenticator enrollment commands against the same hosted database using the same encryption key. Local-only accounts are separate.
+
+Redeploy after changing environment values. Check `/api/v1/health`, then verify production staff login with the authenticator. This configuration runs dashboard APIs. PDF generation still needs a Chromium-compatible host and the email worker still needs a managed process. [Vercel Express documentation](https://vercel.com/docs/frameworks/backend/express)

@@ -1,7 +1,9 @@
-const apiOrigin = process.env.API_ORIGIN ?? 'http://127.0.0.1:4000';
+import {apiOrigin,embeddedApi} from './lib/runtime-config.js';
+
 export default {
-  experimental: {cpus: 2},
+  experimental:{cpus:2},
   async rewrites() {
-    return [{source: '/api/v1/:path*', destination: `${apiOrigin}/api/v1/:path*`}];
+    if(embeddedApi())return [];
+    return {beforeFiles:[{source:'/api/v1/:path*',destination:`${apiOrigin()}/api/v1/:path*`}]};
   }
 };
