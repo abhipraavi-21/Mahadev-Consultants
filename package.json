@@ -14,7 +14,8 @@
     "owner": "node --env-file-if-exists=.env server/owner.js",
     "test": "node --test",
     "enrol-totp": "node --env-file-if-exists=.env server/enrol-totp.js",
-    "email-worker": "node --env-file-if-exists=.env server/email-worker.js"
+    "email-worker": "node --env-file-if-exists=.env server/email-worker.js",
+    "seed:demo-leads": "node --env-file-if-exists=.env server/seed-demo-leads.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1178.0",

@@ -16,6 +16,10 @@ Run `npm run dev` in a second terminal and open http://localhost:3000. Keep `APP
 
 The homepage and on-device tools can render without MySQL. The live service catalogue, booking holds, bracelet inventory, cart and workspaces require the Express API and MySQL. Inventory starts empty so that the owner can publish approved products. Set `CHROME_PATH` to a local Chromium or Chrome binary for PDF rendering and install a Devanagari font on the browser host for Marathi and Hindi text.
 
+## Local CRM demo
+
+After migrating a local development database, run `npm run seed:demo-leads` to add eight fictional leads for a client demo. Open the admin dashboard and choose **CRM leads** to view them. The command is optional and preserves demo records that are already present, including edits made during a previous demo.
+
 ## Project documentation
 
 - [Requirements traceability](docs/requirements.md)
