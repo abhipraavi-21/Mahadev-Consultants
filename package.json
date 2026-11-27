@@ -1,0 +1,35 @@
+{
+  "name": "mahadevv-consultant",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "api": "node --env-file-if-exists=.env server/index.js",
+    "migrate": "node --env-file-if-exists=.env server/migrate.js",
+    "owner": "node --env-file-if-exists=.env server/owner.js",
+    "test": "node --test",
+    "enrol-totp": "node --env-file-if-exists=.env server/enrol-totp.js",
+    "email-worker": "node --env-file-if-exists=.env server/email-worker.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1178.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "framer-motion": "^12.23.26",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.562.0",
+    "mysql2": "^3.16.0",
+    "next": "^16.4.6",
+    "otpauth": "^9.6.0",
+    "puppeteer-core": "^25.19.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.6.0",
+    "zod": "^4.2.1"
+  }
+}

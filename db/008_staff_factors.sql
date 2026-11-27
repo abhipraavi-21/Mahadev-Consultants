@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS staff_factors (
+  user_id BIGINT UNSIGNED PRIMARY KEY,
+  sealed_secret VARBINARY(200) NOT NULL,
+  last_step BIGINT UNSIGNED NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
