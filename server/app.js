@@ -20,8 +20,11 @@ import {createCheckout} from './checkout.js';
 import {registerReports} from './reports.js';
 import {registerStore} from './store.js';
 import {registerRules} from './rules.js';
+import {createDemoApp} from './demo-app.js';
 
-export async function createApp({pool=getPool(),origin=configuredSiteOrigin(),secure=process.env.NODE_ENV==='production',trustProxy=process.env.VERCEL==='1'}={}) {
+export async function createApp({pool,origin=configuredSiteOrigin(),secure=process.env.NODE_ENV==='production',trustProxy=process.env.VERCEL==='1'}={}) {
+  if(process.env.DEMO_MODE==='true') return createDemoApp({origin,secure,trustProxy});
+  pool ??= getPool();
   const app = express();
   if (secure && !origin.startsWith('https://')) throw new Error('Production requires an HTTPS APP_ORIGIN.');
   const cookieName = secure ? '__Host-mahadevv' : 'mahadevv';

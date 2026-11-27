@@ -4,7 +4,7 @@ export const config={api:{bodyParser:false,externalResolver:true}};
 
 let app;
 export default async function handle(req,res) {
-  if(!process.env.DATABASE_URL){
+  if(!process.env.DATABASE_URL&&process.env.DEMO_MODE!=='true'){
     res.setHeader('Cache-Control','no-store');
     res.status(503).json({error:'The deployment database is not configured.'});
     return;
