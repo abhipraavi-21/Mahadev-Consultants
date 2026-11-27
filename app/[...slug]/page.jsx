@@ -131,6 +131,7 @@ export default async function Route({params,searchParams}) {
       content=detail?<ProductDetail key={detail} slug={detail}/>:<>
         <Storefront/>
         <section className="braceletGuidance" aria-labelledby="bracelet-guidance-title">
+          <img className="braceletGuidanceImage" src="/images/bracelet-guidance.jpg" alt="Pearl bracelet presented in a jewellery box"/>
           <div className="braceletGuidanceCopy">
             <h2 id="bracelet-guidance-title">Bracelet guidance</h2>
             <p>Tell us what you’re looking for. We’ll share available options and personalised guidance.</p>
